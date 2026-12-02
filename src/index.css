@@ -1963,6 +1963,50 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Footer                                                              */
+/* ------------------------------------------------------------------ */
+.footer-shell {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg-soft) 60%, transparent);
+}
+
+/* Brand hairline replaces the flat border. */
+.footer-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--brand) 38%, transparent) 20%,
+    color-mix(in srgb, var(--brand) 62%, transparent) 50%,
+    color-mix(in srgb, var(--brand) 38%, transparent) 80%,
+    transparent 100%
+  );
+}
+
+/* Static afterglow under the closing CTA. */
+.footer-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 420px;
+  z-index: -1;
+  background: radial-gradient(55% 120% at 50% 0%, var(--brand-soft), transparent 72%);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.footer-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Footer extras                                                      */
 /* ------------------------------------------------------------------ */
 .sponsor-logo {

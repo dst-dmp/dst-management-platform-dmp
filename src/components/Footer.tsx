@@ -36,7 +36,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-line bg-[color-mix(in_srgb,var(--bg-soft)_60%,transparent)]">
+    <footer className="footer-shell">
       <div className="container-page py-14">
         <div className="grid grid-cols-3 gap-x-4 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-x-6">
           <div className="col-span-3 md:col-span-1">
