@@ -20,25 +20,18 @@ export const SOURCE_DITHER = {
 };
 
 export const PREVIEW_SWIRL = {
-  light: { back: '#ece2ff', colors: ['#8c57ff', '#ff5fc8', '#38bdf8', '#c9a6ff'] },
-  dark: { back: '#07060c', colors: ['#7c4dff', '#ff7ad9', '#2dd4bf', '#1b0f3d'] },
+  light: { back: '#ece2ff', colors: ['#8c57ff', '#ff5fc8', '#a855f7', '#c9a6ff'] },
+  dark: { back: '#07060c', colors: ['#7c4dff', '#ff7ad9', '#a855f7', '#1b0f3d'] },
 };
 
 export const CTA_GRAIN = {
   light: {
     back: '#f5edff',
-    colors: ['#c9a6ff', '#ffb7e6', '#a5d8ff', '#8c57ff'],
+    colors: ['#c9a6ff', '#ffb7e6', '#b18cff', '#8c57ff'],
   },
   dark: {
     back: '#07060c',
-    colors: ['#4c1d95', '#9d174d', '#0e7490', '#7c4dff'],
+    colors: ['#4c1d95', '#9d174d', '#6d28d9', '#7c4dff'],
   },
 };
 
-/** Accent colour for the little dithering specimen, one per capability. */
-export const DITHER_ACCENTS = {
-  light: ['#7c4dff', '#d946ef', '#0284c7', '#d97706', '#059669', '#4f46e5'],
-  dark: ['#a78bfa', '#f0abfc', '#38bdf8', '#fbbf24', '#34d399', '#818cf8'],
-};
-
-export const DITHER_SHAPES = ['sphere', 'wave', 'dots', 'swirl', 'ripple', 'warp'] as const;

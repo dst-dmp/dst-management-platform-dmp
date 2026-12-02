@@ -153,7 +153,7 @@ export function HeroArt() {
           云同步
         </text>
         <text x="420" y="434" className="art-card-sub">
-          4 条云数据已就绪
+          3 条云数据已就绪
         </text>
       </g>
 

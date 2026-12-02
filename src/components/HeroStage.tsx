@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Check,
   Copy,
   Laptop,
@@ -57,34 +56,11 @@ function NoticePill() {
       </span>
       <a href={LINKS.cloud} target="_blank" rel="noreferrer" className="notice-pill-link">
         查看详情
-        <ArrowUpRight size={12} strokeWidth={2.2} />
+        <ArrowRight size={12} strokeWidth={2.2} />
       </a>
       <button type="button" onClick={dismiss} className="notice-pill-close" aria-label="关闭公告">
         <X size={13} strokeWidth={2} />
       </button>
-    </div>
-  );
-}
-
-function HeroArtPanel() {
-  const { copied, copy } = useCopy();
-
-  return (
-    <div className="hero-art-wrap">
-      <HeroArt />
-      <div className="hero-art-command">
-        <span>
-          <span className="prompt">$</span> ./run.sh
-        </span>
-        <button type="button" onClick={() => copy(INSTALL_COMMAND)} className="hero-art-copy">
-          {copied ? (
-            <Check size={12} strokeWidth={2.4} className="text-emerald-500" />
-          ) : (
-            <Copy size={12} strokeWidth={2} />
-          )}
-          {copied ? '已复制' : '复制'}
-        </button>
-      </div>
     </div>
   );
 }
@@ -94,6 +70,7 @@ export function HeroStage() {
   const reduceMotion = usePrefersReducedMotion();
   const isMobile = useMediaQuery('(max-width: 767px)');
   const shaderOk = useShaderSupport();
+  const { copied, copy } = useCopy();
 
   return (
     <section className="hero-stage" aria-labelledby="hero-title">
@@ -115,10 +92,6 @@ export function HeroStage() {
         <div className="hero-bg-grid" />
       </div>
 
-      <div className="hero-giant" aria-hidden="true">
-        DMP
-      </div>
-
       <div className="container-page hero-inner">
         <div className="hero-copy">
           <div className="hero-eyebrow">
@@ -137,14 +110,26 @@ export function HeroStage() {
           </p>
 
           <div className="hero-actions">
-            <a href={LINKS.install} target="_blank" className="btn btn-primary">
-              完整版
+            <a href={LINKS.install} target="_blank" rel="noreferrer" className="btn btn-primary">
+              开始部署
               <ArrowRight size={16} strokeWidth={2.1} className="arrow" />
             </a>
             <a href={LINKS.lite} target="_blank" rel="noreferrer" className="btn btn-ghost">
               轻量版
               <ArrowRight size={16} strokeWidth={2.1} className="arrow" />
             </a>
+            <button
+              type="button"
+              onClick={() => copy(INSTALL_COMMAND)}
+              className="btn btn-ghost btn-copy"
+            >
+              {copied ? (
+                <Check size={16} strokeWidth={2.4} className="text-emerald-500" />
+              ) : (
+                <Copy size={16} strokeWidth={2} />
+              )}
+              {copied ? '已复制' : '复制安装命令'}
+            </button>
           </div>
 
           <div className="hero-platforms">
@@ -161,15 +146,20 @@ export function HeroStage() {
             <span className="hero-platform-sep" aria-hidden="true" />
             <span className="hero-platform-note">一条命令 · 浏览器里开服</span>
           </div>
+
+          <div className="hero-notice">
+            <NoticePill />
+          </div>
         </div>
 
         <div className="hero-art-slot">
-          <HeroArtPanel />
+          <div className="hero-art-wrap">
+            <HeroArt />
+          </div>
         </div>
       </div>
 
       <div className="container-page hero-foot">
-        <NoticePill />
         <a href="#capabilities" className="scroll-cue">
           向下滚动
           <span className="scroll-cue-line" aria-hidden="true" />

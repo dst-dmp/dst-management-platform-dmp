@@ -32,8 +32,8 @@ export function FinalCta() {
       </div>
 
       <div className="container-page cta-inner">
-        <span className="eyebrow">06 / 文档</span>
-        <h2 id="final-cta-title" className="cta-title display">
+        <span className="eyebrow">文档</span>
+        <h2 id="final-cta-title" className="cta-title h2 display">
           下一步，
           <br />
           把饥荒世界

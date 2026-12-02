@@ -11,9 +11,12 @@ const NAV_LINKS = [
   { label: '预览', href: '#preview' },
 ];
 
+const SECTION_IDS = NAV_LINKS.map((link) => link.href.slice(1));
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -43,6 +46,30 @@ export function SiteHeader() {
     return () => media.removeEventListener('change', onChange);
   }, []);
 
+  // Highlight the section currently crossing the middle of the viewport.
+  useEffect(() => {
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (section): section is HTMLElement => Boolean(section),
+    );
+    if (!sections.length || typeof IntersectionObserver === 'undefined') return;
+
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        const current = sections.find((section) => visible.has(section));
+        setActive(current ? `#${current.id}` : null);
+      },
+      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const close = () => setOpen(false);
 
   return (
@@ -53,7 +80,12 @@ export function SiteHeader() {
 
           <nav className="site-nav hidden lg:flex" aria-label="主导航">
             {NAV_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="nav-link">
+              <a
+                key={link.href}
+                href={link.href}
+                className={`nav-link ${active === link.href ? 'is-active' : ''}`}
+                aria-current={active === link.href ? 'location' : undefined}
+              >
                 {link.label}
               </a>
             ))}
@@ -75,7 +107,7 @@ export function SiteHeader() {
               <ThemeToggle />
             </div>
 
-            <a href={LINKS.docs} className="btn btn-primary btn-sm hidden sm:inline-flex">
+            <a href={LINKS.docs} className="btn btn-ghost btn-sm hidden sm:inline-flex">
               文档
             </a>
 
@@ -112,18 +144,19 @@ export function SiteHeader() {
           </div>
 
           <nav className="mt-10 flex flex-col" aria-label="移动导航">
-            {NAV_LINKS.map((link, index) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={close}
                 className="group flex items-center justify-between border-b border-line py-4"
               >
-                <span className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] text-faint">0{index + 1}</span>
-                  <span className="text-[22px] font-semibold tracking-tight text-ink">
-                    {link.label}
-                  </span>
+                <span
+                  className={`text-[22px] font-semibold tracking-tight ${
+                    active === link.href ? 'text-brand' : 'text-ink'
+                  }`}
+                >
+                  {link.label}
                 </span>
                 <ArrowUpRight
                   size={18}
@@ -139,10 +172,7 @@ export function SiteHeader() {
               onClick={close}
               className="group flex items-center justify-between border-b border-line py-4"
             >
-              <span className="flex items-baseline gap-3">
-                <span className="font-mono text-[11px] text-faint">05</span>
-                <span className="text-[22px] font-semibold tracking-tight text-ink">文档</span>
-              </span>
+              <span className="text-[22px] font-semibold tracking-tight text-ink">文档</span>
               <ArrowUpRight
                 size={18}
                 strokeWidth={1.8}
@@ -155,7 +185,7 @@ export function SiteHeader() {
             <div className="mb-5 flex items-center justify-between rounded-2xl border border-line bg-card px-4 py-3">
               <div>
                 <p className="text-[13px] font-semibold text-ink">外观</p>
-                <p className="mt-0.5 text-[11px] text-faint">明亮 / 黑暗 / 跟随系统</p>
+                <p className="mt-0.5 text-[11.5px] text-faint">明亮 / 黑暗 / 跟随系统</p>
               </div>
               <ThemeToggle />
             </div>
@@ -175,7 +205,7 @@ export function SiteHeader() {
               </a>
             </div>
 
-            <p className="mt-5 text-center text-[11px] tracking-wide text-faint">
+            <p className="mt-5 text-center text-[11.5px] tracking-wide text-faint">
               开源 · MIT · 数据留在你自己的服务器
             </p>
           </div>

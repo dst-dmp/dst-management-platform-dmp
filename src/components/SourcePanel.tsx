@@ -17,7 +17,7 @@ export function SourcePanel() {
       <div className="container-page">
         <div className="source-head">
           <div>
-            <span className="eyebrow">04 / 开源</span>
+            <span className="eyebrow">开源</span>
             <h2 id="source-title" className="display h2 mt-5 text-ink">
               代码是公开的，
               <br />
@@ -25,9 +25,8 @@ export function SourcePanel() {
             </h2>
           </div>
           <p>
-            前后端分离，三个独立仓库。MIT 协议，任意修改，允许商用。
-            <br/ >
-            安装包由 GitHub Actions 自动构建，源码与产物都可审计。
+            前后端分离，三个独立仓库。MIT 协议，任意修改，允许商用。安装包由 GitHub
+            Actions 自动构建，源码与产物都可审计。
           </p>
         </div>
 

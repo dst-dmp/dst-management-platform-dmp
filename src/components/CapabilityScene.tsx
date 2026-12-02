@@ -1,11 +1,12 @@
 import { useRef, type CSSProperties, type RefObject } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { Dithering, MeshGradient } from '@paper-design/shaders-react';
+import { MeshGradient } from '@paper-design/shaders-react';
 import { CAPABILITIES } from '../content';
-import { CAPABILITY_MESH, DITHER_ACCENTS, DITHER_SHAPES } from '../shaders';
+import { CAPABILITY_MESH } from '../shaders';
 import { useTheme } from '../theme';
 import { useMediaQuery, usePrefersReducedMotion } from '../hooks/useMediaQuery';
 import { useActiveStep, useShaderSupport } from '../hooks/useShader';
+import { CapabilityArt } from './CapabilityArt';
 
 const SCENES = CAPABILITIES.map((item, index) => ({
   ...item,
@@ -46,8 +47,6 @@ export function CapabilityScene() {
 
   const scene = SCENES[active] ?? SCENES[0];
   const Icon = scene.icon;
-  const accent = DITHER_ACCENTS[resolved][active] ?? DITHER_ACCENTS[resolved][0];
-  const ditherBack = resolved === 'dark' ? '#100d18' : '#ffffff';
 
   return (
     <section
@@ -82,8 +81,8 @@ export function CapabilityScene() {
 
           <div className="container-page cap-grid">
             <div className="cap-copy">
-              <span className="eyebrow">02 / 核心能力</span>
-              <h2 id="capabilities-title" className="cap-title display">
+              <span className="eyebrow">核心能力</span>
+              <h2 id="capabilities-title" className="cap-title h2 display">
                 开服之后，
                 <br />
                 <span className="text-gradient">才是日常。</span>
@@ -113,33 +112,19 @@ export function CapabilityScene() {
             </div>
 
             <div className="cap-specimen">
-              <div className="cap-specimen-visual">
-                {shaderOk && (
-                  <Dithering
-                    colorBack={ditherBack}
-                    colorFront={accent}
-                    shape={DITHER_SHAPES[active] ?? 'sphere'}
-                    type="4x4"
-                    size={2}
-                    scale={0.95}
-                    speed={reduceMotion ? 0 : 0.18}
-                    maxPixelCount={380_000}
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
-                  />
-                )}
-                <div className="cap-specimen-shade" aria-hidden="true" />
-                <div className="cap-specimen-top">
-                  <span className="font-mono text-[10.5px] tracking-[0.14em] text-white/75">
-                    CAP / 0{active + 1}
-                  </span>
-                  <span className="cap-specimen-icon">
-                    <Icon size={18} strokeWidth={1.8} />
-                  </span>
-                </div>
-                <span className="cap-specimen-code">{scene.code}</span>
+              <div className="cap-specimen-visual" key={`art-${active}`}>
+                <CapabilityArt index={active} label={scene.title} />
               </div>
 
               <div className="cap-specimen-body" key={active}>
+                <div className="cap-specimen-meta">
+                  <span className="cap-specimen-code">
+                    CAP / 0{active + 1} · {scene.code}
+                  </span>
+                  <span className="cap-specimen-icon">
+                    <Icon size={17} strokeWidth={1.8} />
+                  </span>
+                </div>
                 <h3>{scene.title}</h3>
                 <p>{scene.description}</p>
                 <div className="cap-tags">
@@ -170,8 +155,8 @@ export function CapabilityScene() {
           </div>
 
           <div className="container-page cap-mobile-inner">
-            <span className="eyebrow">02 / 核心能力</span>
-            <h2 id="capabilities-title" className="cap-title display">
+            <span className="eyebrow">核心能力</span>
+            <h2 id="capabilities-title" className="cap-title h2 display">
               开服之后，
               <br />
               <span className="text-gradient">才是日常。</span>

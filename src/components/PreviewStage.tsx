@@ -39,7 +39,7 @@ export function PreviewStage() {
       <div className="container-page preview-inner">
         <div className="preview-head">
           <div>
-            <span className="eyebrow">05 / 在线预览</span>
+            <span className="eyebrow">在线预览</span>
             <h2 id="preview-title" className="display h2 mt-5 text-ink">
               先看看，<span className="text-gradient">再决定。</span>
             </h2>

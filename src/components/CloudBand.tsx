@@ -36,13 +36,13 @@ export function CloudBand() {
 
       <div className="container-page cloud-inner">
         <div className="cloud-copy">
-          <span className="eyebrow">03 / 云账号</span>
+          <span className="eyebrow">云账号</span>
           <h2 id="cloud-title" className="display h2 mt-5 text-ink">
             换台机器，
             <br />
             <span className="text-gradient">世界还在。</span>
           </h2>
-          <p className="mt-5 max-w-lg text-[14.5px] leading-8 text-muted">
+          <p className="mt-5 max-w-lg text-[15px] leading-[1.85] text-muted">
             绑定 DMP 云账号后，房间收藏、游戏令牌、管理员名单和完整存档都会在云端留一份。
             重装、迁移、误删，登录后都能取回。
           </p>
@@ -70,7 +70,7 @@ export function CloudBand() {
 
         <div className="sync-card">
           <div className="sync-head">
-            <span className="font-mono text-[10.5px] tracking-[0.14em] text-faint">
+            <span className="font-mono text-[11px] tracking-[0.14em] text-faint">
               CLOUD / SYNC
             </span>
             <span className="sync-status">
@@ -100,9 +100,9 @@ export function CloudBand() {
           <div className="sync-foot">
             <span className="inline-flex items-center gap-1.5">
               <Cloud size={13} strokeWidth={1.9} />
-              最近同步 · 今天 09:12
+              最近同步 · 1分钟前
             </span>
-            <span className="font-mono text-[10px] text-faint">2 DATA POINTS</span>
+            <span className="font-mono text-[11px] text-faint">3 DATA POINTS</span>
           </div>
         </div>
       </div>

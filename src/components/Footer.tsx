@@ -38,8 +38,8 @@ export function Footer() {
   return (
     <footer className="border-t border-line bg-[color-mix(in_srgb,var(--bg-soft)_60%,transparent)]">
       <div className="container-page py-14">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-x-6">
+          <div className="col-span-3 md:col-span-1">
             <Brand showName={false} />
             <p className="mt-4 max-w-xs text-[13px] leading-6 text-muted">
               把部署、配置和运维收进一个网页。你只管开服，剩下的交给 DMP。
@@ -68,7 +68,7 @@ export function Footer() {
 
           {GROUPS.map((group) => (
             <div key={group.title}>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
+              <h3 className="text-[11.5px] font-semibold uppercase tracking-[0.12em] text-faint">
                 {group.title}
               </h3>
               <ul className="mt-4 space-y-2.5">
@@ -79,7 +79,7 @@ export function Footer() {
                       <a
                         href={link.href}
                         {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                        className="inline-flex items-center gap-1 text-[13px] text-muted transition-colors hover:text-ink"
+                        className="inline-flex items-center gap-1 py-0.5 text-[13px] text-muted transition-colors hover:text-ink"
                       >
                         {link.label}
                       </a>
@@ -92,7 +92,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 rounded-2xl border border-line bg-card px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-          <span className="inline-flex items-center gap-2 text-[11.5px] text-faint">
+          <span className="inline-flex items-center gap-2 text-[12px] text-faint">
             <Heart size={13} strokeWidth={2} className="text-brand" />
             感谢赞助与推广伙伴
           </span>
@@ -129,7 +129,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-[11.5px] text-faint sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 text-[12px] text-faint sm:flex-row sm:items-center">
           <p>
             © 2024–{year} 饥荒管理平台 · MIT License
           </p>
