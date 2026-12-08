@@ -2016,13 +2016,15 @@
   transition: opacity 0.25s ease, filter 0.25s ease;
 }
 
-.sponsor-logo--hbyun {
-  filter: brightness(0.72) saturate(1.05);
+/* The Tencent Cloud mark is a monochrome currentColor SVG, which always
+   renders black when loaded through <img>, so invert it on dark surfaces. */
+.sponsor-logo--tencent {
+  opacity: 0.82;
 }
 
-.dark .sponsor-logo--hbyun {
-  filter: none;
-  opacity: 0.85;
+.dark .sponsor-logo--tencent {
+  filter: brightness(0) invert(1);
+  opacity: 0.88;
 }
 
 .dark .sponsor-logo--gangtie {

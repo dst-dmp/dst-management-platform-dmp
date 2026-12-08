@@ -98,16 +98,16 @@ export function Footer() {
           </span>
           <div className="flex flex-wrap items-center gap-5">
             <a
-              href={LINKS.hbyun}
+              href={LINKS.tencent}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center"
-              aria-label="汉堡云"
+              aria-label="腾讯云"
             >
               <img
-                src="/images/hbyidc.png"
-                alt="汉堡云"
-                className="sponsor-logo sponsor-logo--hbyun"
+                src="/images/tencent-cloud.svg"
+                alt="腾讯云"
+                className="sponsor-logo sponsor-logo--tencent"
                 loading="lazy"
               />
             </a>

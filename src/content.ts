@@ -30,7 +30,7 @@ export const LINKS = {
   cloudRegister: 'https://dmp-cloud.miraclesses.top/register',
   cloudLogin: 'https://dmp-cloud.miraclesses.top/login',
   demo: 'https://demo.miraclesses.top:4433',
-  hbyun: 'https://hbyidc.com/recommend/OKkxTzgMP6k7',
+  tencent: 'https://curl.qcloud.com/2hqqUCWI',
   taobao: 'https://item.taobao.com/item.htm?id=926252505313',
 } as const;
 
