@@ -2,8 +2,8 @@ import { useState } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  Check,
-  Copy,
+//  Check,
+//  Copy,
   Laptop,
   Monitor,
   Sparkles,
@@ -12,11 +12,11 @@ import {
 } from 'lucide-react';
 import { MeshGradient } from '@paper-design/shaders-react';
 import { HERO_MESH } from '../shaders';
-import { LINKS, INSTALL_COMMAND, PLATFORMS } from '../content';
+import { LINKS, PLATFORMS } from '../content';
 import { useTheme } from '../theme';
 import { useMediaQuery, usePrefersReducedMotion } from '../hooks/useMediaQuery';
 import { useShaderSupport } from '../hooks/useShader';
-import { useCopy } from '../hooks/useCopy';
+//import { useCopy } from '../hooks/useCopy';
 import { HeroArt } from './HeroArt';
 
 const NOTICE_KEY = 'dmp-notice-cloud-dismissed';
@@ -70,7 +70,7 @@ export function HeroStage() {
   const reduceMotion = usePrefersReducedMotion();
   const isMobile = useMediaQuery('(max-width: 767px)');
   const shaderOk = useShaderSupport();
-  const { copied, copy } = useCopy();
+//  const { copied, copy } = useCopy();
 
   return (
     <section className="hero-stage" aria-labelledby="hero-title">
@@ -118,7 +118,7 @@ export function HeroStage() {
               轻量版
               <ArrowRight size={16} strokeWidth={2.1} className="arrow" />
             </a>
-            <button
+            {/* <button
               type="button"
               onClick={() => copy(INSTALL_COMMAND)}
               className="btn btn-ghost btn-copy"
@@ -129,7 +129,7 @@ export function HeroStage() {
                 <Copy size={16} strokeWidth={2} />
               )}
               {copied ? '已复制' : '复制安装命令'}
-            </button>
+            </button> */}
           </div>
 
           <div className="hero-platforms">
